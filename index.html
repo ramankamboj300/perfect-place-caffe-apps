@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+    <meta name="description" content="Download the Perfect Place Caffe App for fast food delivery, exclusive premium offers, and seamless dining rewards right at your doorstep.">
+    <title>Perfect Place Caffe — Premium Food Ordering App</title>
+    <style>
+        /* -----------------------------------------
+           DESIGN SYSTEM & CSS VARIABLES
+           ----------------------------------------- */
+        :root {
+            --primary-gold: #D4AF37;       /* Metallic premium gold */
+            --primary-gold-hover: #F3E5AB; /* Soft warm gold */
+            --dark-gold: #996515;          /* Shadow gold */
+            --pure-black: #050505;         /* True pitch black */
+            --bg-dark: #0d0d0d;            /* Main dark background */
+            --bg-card: rgba(255, 255, 255, 0.03); /* Glassmorphism fill */
+            --border-white: rgba(255, 255, 255, 0.08);
+            --border-gold: rgba(212, 175, 55, 0.25);
+            --text-light: #ffffff;
+            --text-muted: #cccccc;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-gold: 0 10px 40px 0 rgba(212, 175, 55, 0.15);
+        }
+
+        /* Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent; /* Eliminate mobile tap blue flash */
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--pure-black);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Glowing Scroll Progress Bar at Top */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-gold), #ffffff);
+            width: 0%;
+            z-index: 2000;
+            transition: width 0.1s ease;
+        }
+
+        /* -----------------------------------------
+           PRELOADER ANIMATION
+           ----------------------------------------- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--pure-black);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loader-logo {
+            font-family: "Georgia", serif;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--text-light);
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInUp 0.8s ease forwards 0.2s;
+        }
+
+        .loader-logo span {
+            color: var(--primary-gold);
+        }
+
+        .loader-ring {
+            width: 50px;
+            height: 50px;
+            border: 2px solid rgba(212, 175, 55, 0.1);
+            border-top: 2px solid var(--primary-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loader-fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* -----------------------------------------
+           TYPOGRAPHY & UTILITIES
+           ----------------------------------------- */
+        h1, h2, h3 {
+            font-family: "Georgia", "Times New Roman", serif;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF 30%, #D4AF37 70%, #AA7C11 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: clamp(0.95rem, 2vw, 1.15rem);
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* -----------------------------------------
+           NAVBAR (HEADER)
+           ----------------------------------------- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(13, 13, 13, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-white);
+            transition: var(--transition-smooth);
+        }
+
+        .header-scrolled {
+            background: rgba(5, 5, 5, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            padding: 5px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: "Georgia", serif;
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary-gold);
+        }
+
+        .logo-icon {
+            width: clamp(24px, 4vw, 32px);
+            height: clamp(24px, 4vw, 32px);
+            fill: var(--primary-gold);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+            color: var(--pure-black);
+            padding: 8px 18px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 30px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition-smooth);
+            border: 1px solid transparent;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.15);
+        }
+
+        .nav-cta:hover, .nav-cta:active {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+            background: linear-gradient(135deg, var(--primary-gold-hover), var(--primary-gold));
+        }
+
+        /* -----------------------------------------
+           HERO SECTION & BACKDROP ELEMENTS
+           ----------------------------------------- */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 24px 60px 24px;
+            background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.1) 0%, rgba(5, 5, 5, 0) 50%),
+                        radial-gradient(circle at 10% 80%, rgba(212, 175, 55, 0.08) 0%, rgba(5, 5, 5, 0) 50%);
+            overflow: hidden;
+        }
+
+        /* Gentle flickering background candle-light ambiance */
+        .hero-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.03) 0%, rgba(0, 0, 0, 0) 70%);
+            animation: pulsingGlow 8s ease-in-out infinite alternate;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes pulsingGlow {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* Decorative Floating Food SVGs */
+        .floating-food {
+            position: absolute;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.25;
+            animation: floatingItem 15s ease-in-out infinite alternate;
+            filter: drop-shadow(0 5px 15px rgba(212, 175, 55, 0.1));
+        }
+
+        .f-burger { top: 15%; left: 8%; width: 55px; animation-duration: 18s; }
+        .f-pizza { bottom: 15%; left: 5%; width: 65px; animation-duration: 22s; animation-delay: 2s; }
+        .f-coffee { top: 25%; right: 45%; width: 50px; animation-duration: 16s; animation-delay: 1s; }
+        .f-donut { bottom: 20%; right: 40%; width: 45px; animation-duration: 20s; animation-delay: 3s; }
+
+        @keyframes floatingItem {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.20fr 0.80fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content {
+            text-align: left;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid var(--border-gold);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary-gold);
+            margin-bottom: 24px;
+        }
+
+        .hero-tag svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--primary-gold);
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .hero-desc {
+            font-size: clamp(0.95rem, 2vw, 1.15rem);
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 580px;
+            line-height: 1.7;
+        }
+
+        /* -----------------------------------------
+           DOWNLOAD BUTTONS
+           ----------------------------------------- */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .btn-download {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-white);
+            border-radius: 14px;
+            padding: 12px 24px;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            cursor: pointer;
+        }
+
+        .btn-download::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), transparent);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-download:hover, .btn-download:active {
+            transform: translateY(-3px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.15);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .btn-download:hover::before {
+            opacity: 1;
+        }
+
+        .btn-download svg {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            fill: var(--text-light);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-download:hover svg {
+            fill: var(--primary-gold);
+            transform: scale(1.05);
+        }
+
+        .btn-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .btn-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .btn-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        /* -----------------------------------------
+           SMARTPHONE MOCKUP (MOBILE APP INTERACTIVE GRAPHICS)
+           ----------------------------------------- */
+        .hero-mockup {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            perspective: 1000px;
+            width: 100%;
+        }
+
+        .phone-frame {
+            position: relative;
+            width: 285px;
+            height: 580px;
+            background: #111;
+            border-radius: 40px;
+            padding: 10px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9),
+                        0 0 0 4px #222,
+                        0 0 0 5px var(--border-gold),
+                        0 0 40px rgba(212, 175, 55, 0.15);
+            transition: var(--transition-smooth);
+            animation: phoneFloating 6s ease-in-out infinite;
+        }
+
+        @keyframes phoneFloating {
+            0% { transform: translateY(0) rotateY(-4deg) rotateX(2deg); }
+            50% { transform: translateY(-12px) rotateY(4deg) rotateX(-2deg); }
+            100% { transform: translateY(0) rotateY(-4deg) rotateX(2deg); }
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 22px;
+            background: #111;
+            border-radius: 12px;
+            z-index: 20;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 12px;
+        }
+
+        .phone-camera {
+            width: 6px;
+            height: 6px;
+            background: #222;
+            border-radius: 50%;
+        }
+
+        .phone-speaker {
+            width: 35px;
+            height: 3px;
+            background: #222;
+            border-radius: 2px;
+        }
+
+        /* App Screen Inside the Mockup Frame */
+        .phone-screen {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #0d0d0d;
+            border-radius: 32px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Virtual App UI Header */
+        .app-header {
+            padding: 32px 14px 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #121212;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .app-profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .app-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--primary-gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.7rem;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .app-greeting {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-align: left;
+        }
+
+        .app-username {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* Virtual Cart Badge and Container */
+        .app-cart-container {
+            position: relative;
+            cursor: pointer;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-cart-icon {
+            width: 16px;
+            height: 16px;
+            fill: var(--primary-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .app-cart-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: var(--primary-gold);
+            color: #000;
+            font-size: 0.55rem;
+            font-weight: 800;
+            border-radius: 50%;
+            width: 14px;
+            height: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .app-cart-badge.active {
+            opacity: 1;
+            transform: scale(1);
+            animation: bounceBadge 0.3s ease;
+        }
+
+        @keyframes bounceBadge {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+            100% { transform: scale(1); }
+        }
+
+        .app-body {
+            flex: 1;
+            padding: 14px;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        .app-body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .app-search {
+            background: #181818;
+            border-radius: 10px;
+            padding: 8px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        /* Horizontal Scrolling Categories */
+        .app-categories {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .app-categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .app-cat-pill {
+            padding: 5px 10px;
+            background: #181818;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .app-cat-pill.active {
+            background: var(--primary-gold);
+            color: #000;
+            border-color: var(--primary-gold);
+        }
+
+        .app-featured-banner {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(170, 124, 17, 0.05));
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 10px;
+            position: relative;
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+
+        .app-banner-title {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+
+        .app-banner-desc {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .app-banner-badge {
+            background: var(--primary-gold);
+            color: #000;
+            font-size: 0.5rem;
+            font-weight: bold;
+            padding: 2px 5px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        /* Dynamic Product Render Container */
+        .app-products-wrapper {
+            transition: var(--transition-smooth);
+        }
+
+        .app-item-card {
+            background: #181818;
+            border-radius: 12px;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            animation: appItemFadeIn 0.3s ease forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        @keyframes appItemFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .app-item-img {
+            width: 40px;
+            height: 40px;
+            background: #252525;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .app-item-details {
+            flex: 1;
+        }
+
+        .app-item-name {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .app-item-desc {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+        }
+
+        .app-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3px;
+        }
+
+        .app-item-price {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--primary-gold);
+        }
+
+        .app-item-add {
+            background: var(--primary-gold);
+            color: #000;
+            border: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .app-item-add:active {
+            transform: scale(0.85);
+        }
+
+        .app-navbar {
+            background: #121212;
+            padding: 10px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .app-nav-item {
+            width: 18px;
+            height: 18px;
+            fill: var(--text-muted);
+        }
+
+        .app-nav-item.active {
+            fill: var(--primary-gold);
+        }
+
+        .mockup-bg-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(5, 5, 5, 0) 70%);
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        /* -----------------------------------------
+           FEATURES SECTION
+           ----------------------------------------- */
+        .features-section {
+            padding: 100px 24px;
+            background: #0a0a0a;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: 16px;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        /* Premium Glassmorphism Feature Cards */
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-white);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            transition: var(--transition-smooth);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(255, 255, 255, 0) 40%);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover, .feature-card:active {
+            transform: translateY(-6px);
+            border-color: var(--primary-gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon-box {
+            width: 54px;
+            height: 54px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover .feature-icon-box {
+            background: var(--primary-gold);
+            transform: scale(1.05);
+        }
+
+        .feature-icon-box svg {
+            width: 26px;
+            height: 26px;
+            fill: var(--primary-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover .feature-icon-box svg {
+            fill: var(--pure-black);
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .feature-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* -----------------------------------------
+           WHY DOWNLOAD (STATISTICS SECTION)
+           ----------------------------------------- */
+        .stats-section {
+            padding: 80px 24px;
+            background: linear-gradient(180deg, #0a0a0a 0%, #0d0d0d 100%);
+            border-top: 1px solid var(--border-white);
+            border-bottom: 1px solid var(--border-white);
+            position: relative;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-card {
+            padding: 15px;
+        }
+
+        .stat-number {
+            font-family: "Georgia", serif;
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-weight: bold;
+            color: var(--primary-gold);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* -----------------------------------------
+           CALL TO ACTION (CTA SECTION)
+           ----------------------------------------- */
+        .cta-section {
+            padding: 100px 24px;
+            position: relative;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1) 0%, rgba(5, 5, 5, 0) 60%);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cta-header {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .cta-desc {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* -----------------------------------------
+           FOOTER
+           ----------------------------------------- */
+        footer {
+            background-color: var(--pure-black);
+            padding: 50px 24px;
+            text-align: center;
+            border-top: 1px solid var(--border-white);
+        }
+
+        .footer-logo {
+            font-family: "Georgia", serif;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--text-light);
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+
+        .footer-logo span {
+            color: var(--primary-gold);
+        }
+
+        .footer-divider {
+            max-width: 500px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            margin: 0 auto 24px auto;
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .footer-text span {
+            color: #ff3366; /* Elegant red for heart icon */
+        }
+
+        /* -----------------------------------------
+           PREMIUM CUSTOM REDIRECT OVERLAY MODALS
+           ----------------------------------------- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: rgba(20, 20, 20, 0.95);
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--shadow-gold);
+            border-radius: 24px;
+            padding: 35px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.9);
+            transition: var(--transition-smooth);
+        }
+
+        .modal-overlay.show .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-icon-container {
+            width: 60px;
+            height: 60px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+        }
+
+        .modal-icon {
+            font-size: 1.8rem;
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .modal-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .modal-loader {
+            width: 35px;
+            height: 35px;
+            border: 3px solid rgba(212, 175, 55, 0.1);
+            border-top: 3px solid var(--primary-gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 20px auto;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+            color: #000;
+            border: none;
+            padding: 10px 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            width: 100%;
+        }
+
+        .modal-btn:hover {
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* -----------------------------------------
+           NEW STYLES (Logo, Mockup, Buttons)
+           ----------------------------------------- */
+        .real-logo {
+            height: clamp(30px, 5vw, 45px);
+            width: auto;
+            border-radius: 50%;
+        }
+
+        .preloader-logo-img {
+            width: clamp(80px, 15vw, 120px);
+            height: clamp(80px, 15vw, 120px);
+            border-radius: 50%;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease forwards 0.2s;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .phone-screen-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 32px;
+        }
+
+        .btn-direction {
+            background: linear-gradient(135deg, #10b981, #059669); /* Google Maps Green */
+            color: #fff;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition-smooth);
+            margin-top: 40px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-direction:hover, .btn-direction:active {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+        }
+
+        /* -----------------------------------------
+           RESPONSIVE LAYOUT adjustments
+           ----------------------------------------- */
+        @media (max-width: 991px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                text-align: center;
+            }
+
+            .hero-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-container {
+                padding: 12px 16px;
+            }
+
+            .hero-section {
+                padding: 100px 16px 50px 16px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .btn-download {
+                width: 100%;
+                justify-content: center;
+                padding: 12px 20px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+
+            .features-section, .stats-section, .cta-section {
+                padding: 60px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"></div>
+
+    <!-- 1. PRELOADER -->
+    <div id="preloader">
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEijdGdw3MNY-rTCEIQEdzojA3csDByDFqJLGSo1CYU3DksKgBC544M_4IBys2qXocOpo5C8J_r8mrek-GkDxYND_Ue8FTaWm7lAc7FmjYoW5pPKTZLk8WGcBEUkTp1r1osa2iZfJekojMbtRqBIuKEUOX79S-fRmQFqRSje2RCghE-hzQOUj6vuSg41l60" alt="Perfect Place Caffe Logo" class="preloader-logo-img">
+        <div class="loader-logo">Perfect Place <span>Caffe</span></div>
+        <div class="loader-ring"></div>
+    </div>
+
+    <!-- 2. STICKY NAVBAR -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEijdGdw3MNY-rTCEIQEdzojA3csDByDFqJLGSo1CYU3DksKgBC544M_4IBys2qXocOpo5C8J_r8mrek-GkDxYND_Ue8FTaWm7lAc7FmjYoW5pPKTZLk8WGcBEUkTp1r1osa2iZfJekojMbtRqBIuKEUOX79S-fRmQFqRSje2RCghE-hzQOUj6vuSg41l60" alt="Logo" class="real-logo">
+                Perfect Place <span>Caffe</span>
+            </a>
+            <a href="#download" class="nav-cta">Get App</a>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION -->
+    <main class="hero-section">
+        <div class="hero-glow"></div>
+
+        <!-- Floating Food Decoration Assets -->
+        <svg class="floating-food f-burger" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12,2A10,10 0 0,0 2,12C2,14.58 3,16.92 4.59,18.71C5.16,19.35 5.92,19.78 6.78,19.92C8.44,20.17 10.15,20.32 12,20.32C13.85,20.32 15.56,20.17 17.22,19.92C18.08,19.78 18.84,19.35 19.41,18.71C21,16.92 22,14.58 22,12A10,10 0 0,0 12,2M12,4A1.5,1.5 0 0,1 13.5,5.5A1.5,1.5 0 0,1 12,7A1.5,1.5 0 0,1 10.5,5.5A1.5,1.5 0 0,1 12,4M7.5,7.5A1.5,1.5 0 0,1 9,9A1.5,1.5 0 0,1 7.5,10.5A1.5,1.5 0 0,1 6,9A1.5,1.5 0 0,1 7.5,7.5M16.5,7.5A1.5,1.5 0 0,1 18,9A1.5,1.5 0 0,1 16.5,10.5A1.5,1.5 0 0,1 15,9A1.5,1.5 0 0,1 16.5,7.5M12,13C10.5,13 9,13.5 9,14C9,14.5 10.5,15 12,15C13.5,15 15,14.5 15,14C15,13.5 13.5,13 12,13Z"/>
+        </svg>
+        <svg class="floating-food f-pizza" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12,2C15.9,2 19.4,3.2 22.3,5.2C22.6,5.4 22.7,5.8 22.5,6.1L12.5,21.5C12.3,21.8 11.9,21.8 11.6,21.6L1.5,6.1C1.3,5.8 1.4,5.4 1.7,5.2C4.6,3.2 8.1,2 12,2M12,4.3C9.3,4.3 6.8,5.1 4.6,6.4L12,17.7L19.4,6.4C17.2,5.1 14.7,4.3 12,4.3M11.5,7A1.5,1.5 0 0,1 13,8.5A1.5,1.5 0 0,1 11.5,10A1.5,1.5 0 0,1 10,8.5A1.5,1.5 0 0,1 11.5,7M15,11A1.5,1.5 0 0,1 16.5,12.5A1.5,1.5 0 0,1 15,14A1.5,1.5 0 0,1 13.5,12.5A1.5,1.5 0 0,1 15,11Z"/>
+        </svg>
+        <svg class="floating-food f-coffee" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M2,21H20V19H2M20,8H18V5H20M4,19h12v-4H4m0-6h12V9H4m0-6h12V5H4m16-4h2v5c0 1.66-1.34 3-3 3h-1V5h2z"/>
+        </svg>
+        <svg class="floating-food f-donut" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8Z"/>
+        </svg>
+
+        <div class="hero-container">
+            <!-- Left Side: Copy and Play Store / App Store Download buttons -->
+            <div class="hero-content">
+                <div class="hero-tag">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.786 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.132 9.21l8.2-1.192L12 .587z"/>
+                    </svg>
+                    Top Rated Caffe App
+                </div>
+                <h1 class="hero-title">Order Your Favorite Food <span class="gold-gradient-text">Anytime, Anywhere</span> 🍔🍕☕</h1>
+                <p class="hero-desc">Download the Perfect Place Caffe App and enjoy fast ordering, exclusive offers, reward points, and doorstep delivery.</p>
+                
+                <div class="btn-group">
+                    <!-- Google Play Button -->
+                    <a href="https://play.google.com/store/apps/details?id=com.perfectplacecaffe" target="_blank" rel="noopener noreferrer" class="btn-download" data-platform="Android" aria-label="Get it on Google Play">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3,5.27V18.73L16.55,12L3,5.27M17.87,11.33L19.5,12.16L17.87,13L16.89,12.5L17.87,11.33M3,3.15L17.15,10.22L15.31,12.44L3,3.15M3,20.85L15.31,11.56L17.15,13.78L3,20.85Z"/>
+                        </svg>
+                        <div class="btn-text">
+                            <span class="btn-label">GET IT ON</span>
+                            <span class="btn-title">Google Play</span>
+                        </div>
+                    </a>
+
+                    <!-- App Store Button -->
+                    <a href="https://apps.apple.com/in/app/perfect-place-caffe/id6771077015" target="_blank" rel="noopener noreferrer" class="btn-download" data-platform="Apple" aria-label="Download on the App Store">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.1,16.67C20.08,16.74 19.67,18.11 18.71,19.5M15.97,4.17C16.63,3.37 17.07,2.28 16.95,1C16,1.04 14.9,1.6 14.24,2.38C13.68,3.04 13.19,4.14 13.34,5.39C14.39,5.47 15.4,4.88 15.97,4.17Z"/>
+                        </svg>
+                        <div class="btn-text">
+                            <span class="btn-label">Download on the</span>
+                            <span class="btn-title">App Store</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side: Pure CSS Simulated Interactive Smartphone Mockup -->
+            <div class="hero-mockup">
+                <div class="mockup-bg-glow"></div>
+                <div class="phone-frame">
+                    <div class="phone-notch">
+                        <div class="phone-camera"></div>
+                        <div class="phone-speaker"></div>
+                        <div class="phone-camera" style="width: 5px; height: 5px;"></div>
+                    </div>
+                    <div class="phone-screen">
+                        <img src="https://play-lh.googleusercontent.com/5ynTKVNgEJV0h5BcIsy1R18C_wYJAYfv7uOuUP7ideM18N5fFz5jKufHYkn1GNNE5F1PcFUZ78R_fx0Ag_K3Gvc=w1052-h592-rw" alt="Perfect Place Caffe App Screen" class="phone-screen-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 4. FEATURES SECTION -->
+    <section class="features-section" id="features">
+        <div class="section-header">
+            <h2 class="gold-gradient-text">Exquisite Features Designed For You</h2>
+            <p class="subtitle">Experience dining like never before with the seamless ecosystem embedded in our dedicated app.</p>
+        </div>
+        
+        <div class="features-grid">
+            <!-- Feature 1: Easy Online Ordering -->
+            <div class="feature-card">
+                <div class="feature-icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M11 9H9V2H7V9H5V2H3V9C3 11.12 4.66 12.84 6.75 12.97V22H8.25V12.97C10.34 12.84 12 11.12 12 9V2H11V9M16 6V14H18.5V22H20V2C17.79 2 16 3.79 16 6Z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">🍽 Easy Online Ordering</h3>
+                <p class="feature-desc">A highly responsive, streamlined checkout interface allowing you to customize and order within seconds.</p>
+            </div>
+
+            <!-- Feature 2: Fast Home Delivery -->
+            <div class="feature-card">
+                <div class="feature-icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18 18.5A1.5 1.5 0 0 1 16.5 17A1.5 1.5 0 0 1 18 15.5A1.5 1.5 0 0 1 19.5 17A1.5 1.5 0 0 1 18 18.5M6 18.5A1.5 1.5 0 0 1 4.5 17A1.5 1.5 0 0 1 6 15.5A1.5 1.5 0 0 1 7.5 17A1.5 1.5 0 0 1 6 18.5M20 8H17V4H3C1.89 4 1 4.89 1 6V17H3A3 3 0 0 0 6 20A3 3 0 0 0 9 17H15A3 3 0 0 0 18 20A3 3 0 0 0 21 17H23V12L20 8M17 9.5H19.5L21.47 12H17V9.5M3 5.5H15.5V15.5H3V5.5Z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">🚚 30 Mins Fast Delivery</h3>
+                <p class="feature-desc">Our dedicated logistics force delivers your dishes hot and fresh. Serving Jalalabad West and under 10km area of Jalalabad.</p>
+            </div>
+
+            <!-- Feature 3: Exclusive App Offers -->
+            <div class="feature-card">
+                <div class="feature-icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12.75 2.04A10 10 0 0 0 2.04 12.75L12.75 2.04M14.16 3.46L20.54 9.84C21.41 10.72 21.41 12.14 20.54 13.03L13.03 20.54C12.14 21.41 10.72 21.41 9.84 20.54L3.46 14.16L14.16 3.46M12 9.5A1.5 1.5 0 1 1 13.5 11A1.5 1.5 0 0 1 12 9.5Z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">🎁 Exclusive App Offers</h3>
+                <p class="feature-desc">Gain instant access to member-only discounts, seasonal menu previews, and high-value promo codes.</p>
+            </div>
+
+            <!-- Feature 4: Reward Points -->
+            <div class="feature-card">
+                <div class="feature-icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">⭐ Reward Points</h3>
+                <p class="feature-desc">Earn points with every purchase. Redeem your points effortlessly for free drinks, desserts, and premium entrees.</p>
+            </div>
+
+            <!-- Feature 5: Secure Online Payments -->
+            <div class="feature-card">
+                <div class="feature-icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1 15H9v-2h2v2zm0-4H9V7h2v6zm4 4h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">💵 Offline Payments Accepted</h3>
+                <p class="feature-desc">We accept completely hassle-free offline payments and Cash on Delivery (COD) for your convenience right at your doorstep.</p>
+            </div>
+
+            <!-- Feature 6: Live Order Tracking -->
+            <div class="feature-card">
+                <div class="feature-icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12,2C15.31,2 18,4.66 18,7.95C18,12.41 12,19 12,19C12,19 6,12.41 6,7.95C6,4.66 8.69,2 12,2M12,6A2,2 0 0,0 10,8A2,2 0 0,0 12,10A2,2 0 0,0 14,8A2,2 0 0,0 12,6M20,19V22H4V19H20Z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">📍 Live Order Tracking</h3>
+                <p class="feature-desc">Watch your food journey step-by-step with ultra-responsive, continuous GPS driver location updates.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. WHY DOWNLOAD / STATISTICS SECTION -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <!-- Stat 1 -->
+            <div class="stat-card">
+                <div class="stat-number" style="font-family: 'Georgia', serif;">10 KM</div>
+                <div class="stat-label">Delivery Area</div>
+            </div>
+
+            <!-- Stat 2 -->
+            <div class="stat-card">
+                <div class="stat-number" style="font-family: 'Georgia', serif;">30 Mins</div>
+                <div class="stat-label">Fast Delivery</div>
+            </div>
+
+            <!-- Stat 3 -->
+            <div class="stat-card">
+                <div class="stat-number" style="font-family: 'Georgia', serif;">₹</div>
+                <div class="stat-label">Offline Payments</div>
+            </div>
+
+            <!-- Stat 4 -->
+            <div class="stat-card">
+                <div class="stat-number" style="font-family: 'Georgia', serif;">Best</div>
+                <div class="stat-label">Jalalabad West</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CALL TO ACTION SECTION -->
+    <section class="cta-section" id="download">
+        <div class="cta-container">
+            <h2 class="cta-header gold-gradient-text">Download the App Today & Enjoy Exclusive Offers!</h2>
+            <p class="cta-desc">Indulge in absolute culinary convenience. Your premium dining journey is just one tap away. Install our official mobile app now.</p>
+            
+            <div class="cta-buttons">
+                <!-- Google Play Button -->
+                <a href="https://play.google.com/store/apps/details?id=com.perfectplacecaffe" target="_blank" rel="noopener noreferrer" class="btn-download" data-platform="Android" aria-label="Get it on Google Play">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3,5.27V18.73L16.55,12L3,5.27M17.87,11.33L19.5,12.16L17.87,13L16.89,12.5L17.87,11.33M3,3.15L17.15,10.22L15.31,12.44L3,3.15M3,20.85L15.31,11.56L17.15,13.78L3,20.85Z"/>
+                    </svg>
+                    <div class="btn-text">
+                        <span class="btn-label">GET IT ON</span>
+                        <span class="btn-title">Google Play</span>
+                    </div>
+                </a>
+
+                <!-- App Store Button -->
+                <a href="https://apps.apple.com/in/app/perfect-place-caffe/id6771077015" target="_blank" rel="noopener noreferrer" class="btn-download" data-platform="Apple" aria-label="Download on the App Store">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.1,16.67C20.08,16.74 19.67,18.11 18.71,19.5M15.97,4.17C16.63,3.37 17.07,2.28 16.95,1C16,1.04 14.9,1.6 14.24,2.38C13.68,3.04 13.19,4.14 13.34,5.39C14.39,5.47 15.4,4.88 15.97,4.17Z"/>
+                    </svg>
+                    <div class="btn-text">
+                        <span class="btn-label">Download on the</span>
+                        <span class="btn-title">App Store</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Get Directions Button -->
+            <a href="https://maps.app.goo.gl/Qj6uC52oKQ22fKj8A" target="_blank" rel="noopener noreferrer" class="btn-direction">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                </svg>
+                Get Directions to Caffe
+            </a>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer>
+        <div class="footer-logo">
+            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEijdGdw3MNY-rTCEIQEdzojA3csDByDFqJLGSo1CYU3DksKgBC544M_4IBys2qXocOpo5C8J_r8mrek-GkDxYND_Ue8FTaWm7lAc7FmjYoW5pPKTZLk8WGcBEUkTp1r1osa2iZfJekojMbtRqBIuKEUOX79S-fRmQFqRSje2RCghE-hzQOUj6vuSg41l60" alt="Logo" class="real-logo" style="margin-bottom: 10px;">
+            <br>Perfect Place <span>Caffe</span>
+        </div>
+        <div class="footer-divider"></div>
+        <p class="footer-text">© 2026 Perfect Place Caffe. All Rights Reserved. Made with <span>❤️</span> for Food Lovers.</p>
+    </footer>
+
+    <!-- 8. PREMIUM CUSTOM REDIRECT OVERLAY MODAL -->
+    <div id="redirect-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-icon-container">
+                <span class="modal-icon">✨</span>
+            </div>
+            <h3 class="modal-title" id="modal-title-text">Redirecting to App Store...</h3>
+            <p class="modal-desc" id="modal-desc-text">Your premium culinary experience is just moments away with the Perfect Place Caffe App.</p>
+            <div class="modal-loader"></div>
+            <button class="modal-btn" onclick="closePremiumModal()">Proceed</button>
+        </div>
+    </div>
+
+    <!-- 9. HIGH PERFORMANCE JAVASCRIPT LOGIC -->
+    <script>
+        const preloader = document.getElementById('preloader');
+        const header = document.getElementById('header');
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const scrollProgressBar = document.getElementById('scroll-progress');
+
+        // Preloader fading logic once DOM elements are fully initialized
+        window.addEventListener('load', () => {
+            preloader.classList.add('loader-fade-out');
+            setTimeout(() => {
+                preloader.remove();
+            }, 600);
+        });
+
+        // Dynamic scroll behavior tracker (Solid Nav & Scroll Progress)
+        window.addEventListener('scroll', () => {
+            // Header transition styling
+            if (window.scrollY > 40) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+
+            // Calc and apply scroll progress bar width
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolledPercentage = (window.scrollY / windowHeight) * 100;
+            scrollProgressBar.style.width = scrolledPercentage + '%';
+        });
+
+        // Numerical Statistical Counter Engine (Cubic Ease-Out Effect)
+        const animateCounters = (element) => {
+            const targetValue = parseInt(element.getAttribute('data-target'), 10);
+            if (isNaN(targetValue)) return;
+            
+            const duration = 2000; // Animation span in milliseconds
+            const frameRate = 1000 / 60; // Calculate 60 FPS
+            const totalFrames = Math.round(duration / frameRate);
+            let frame = 0;
+
+            const counterTimer = setInterval(() => {
+                frame++;
+                const progress = frame / totalFrames;
+                const easeOutProgress = 1 - Math.pow(1 - progress, 3);
+                const currentValue = Math.floor(easeOutProgress * targetValue);
+
+                element.textContent = currentValue.toLocaleString() + "+";
+
+                if (frame >= totalFrames) {
+                    element.textContent = targetValue.toLocaleString() + "+";
+                    clearInterval(counterTimer);
+                }
+            }, frameRate);
+        };
+
+        // Scroll viewport observer to trigger statistic counting once visible
+        const observerOptions = {
+            root: null,
+            threshold: 0.1,
+            once: true
+        };
+
+        const statsObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        statNumbers.forEach(number => {
+            if (number.hasAttribute('data-target')) {
+                statsObserver.observe(number);
+            }
+        });
+
+        // Interactive 3D tilt perspective parallax hover effect on desktop mockup
+        const phoneFrame = document.querySelector('.phone-frame');
+        const heroMockup = document.querySelector('.hero-mockup');
+
+        if (window.innerWidth > 991 && phoneFrame && heroMockup) {
+            heroMockup.addEventListener('mousemove', (e) => {
+                const rect = heroMockup.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -12;
+                const rotateY = ((x - centerX) / centerX) * 12;
+
+                phoneFrame.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+                phoneFrame.style.transition = 'transform 0.1s ease';
+            });
+
+            heroMockup.addEventListener('mouseleave', () => {
+                phoneFrame.style.transform = `rotateX(2deg) rotateY(-4deg) translateY(0px)`;
+                phoneFrame.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+            });
+        }
+
+        // -----------------------------------------
+        // CUSTOM REDIRECT MODAL SYSTEM
+        // -----------------------------------------
+        const redirectModal = document.getElementById('redirect-modal');
+        const modalTitleText = document.getElementById('modal-title-text');
+        const modalDescText = document.getElementById('modal-desc-text');
+        const downloadButtons = document.querySelectorAll('.btn-download');
+
+        downloadButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault(); // Stop immediate redirection for premium transition
+                const platform = button.getAttribute('data-platform');
+                const destinationUrl = button.getAttribute('href');
+
+                // Customize modal texts depending on targeted OS
+                if (platform === 'Android') {
+                    modalTitleText.textContent = "Opening Google Play Store...";
+                    modalDescText.textContent = "Thank you for installing the Perfect Place Caffe App. Redirecting you to the secure Google Play store now.";
+                } else {
+                    modalTitleText.textContent = "Opening Apple App Store...";
+                    modalDescText.textContent = "Thank you for installing the Perfect Place Caffe App. Redirecting you to the secure Apple App store now.";
+                }
+
+                // Launch Custom Modal
+                redirectModal.classList.add('show');
+
+                // Smoothly route to target destination in a new tab after 2.5 seconds
+                setTimeout(() => {
+                    window.open(destinationUrl, '_blank');
+                    closePremiumModal();
+                }, 2500);
+            });
+        });
+
+        function closePremiumModal() {
+            redirectModal.classList.remove('show');
+        }
+    </script>
+</body>
+</html>
