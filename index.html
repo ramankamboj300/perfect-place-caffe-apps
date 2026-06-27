@@ -1266,7 +1266,9 @@
                 
                 <div class="btn-group">
                     <!-- Google Play Button -->
-                    <a href="https://play.google.com/store/apps/details?id=com.perfectplacecaffe"   rel="noopener noreferrer" class="btn-download" data-platform="Android" aria-label="Get it on Google Play">
+                   <a href="https://play.google.com/store/apps/details?id=com.perfectplacecaffe"
+   class="btn-download"
+   data-platform="Android">
                         <svg viewBox="0 0 24 24">
                             <path d="M3,5.27V18.73L16.55,12L3,5.27M17.87,11.33L19.5,12.16L17.87,13L16.89,12.5L17.87,11.33M3,3.15L17.15,10.22L15.31,12.44L3,3.15M3,20.85L15.31,11.56L17.15,13.78L3,20.85Z"/>
                         </svg>
@@ -1277,7 +1279,9 @@
                     </a>
 
                     <!-- App Store Button -->
-                    <a href="https://apps.apple.com/in/app/perfect-place-caffe/id6771077015"   rel="noopener noreferrer" class="btn-download" data-platform="Apple" aria-label="Download on the App Store">
+                   <a href="https://apps.apple.com/in/app/perfect-place-caffe/id6771077015"
+   class="btn-download"
+   data-platform="Apple">
                         <svg viewBox="0 0 24 24">
                             <path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.1,16.67C20.08,16.74 19.67,18.11 18.71,19.5M15.97,4.17C16.63,3.37 17.07,2.28 16.95,1C16,1.04 14.9,1.6 14.24,2.38C13.68,3.04 13.19,4.14 13.34,5.39C14.39,5.47 15.4,4.88 15.97,4.17Z"/>
                         </svg>
@@ -1576,44 +1580,41 @@
                 phoneFrame.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
             });
         }
+// -----------------------------------------
+// CUSTOM REDIRECT MODAL SYSTEM
+// -----------------------------------------
+const redirectModal = document.getElementById('redirect-modal');
+const modalTitleText = document.getElementById('modal-title-text');
+const modalDescText = document.getElementById('modal-desc-text');
+const downloadButtons = document.querySelectorAll('.btn-download');
 
-        // -----------------------------------------
-        // CUSTOM REDIRECT MODAL SYSTEM
-        // -----------------------------------------
-        const redirectModal = document.getElementById('redirect-modal');
-        const modalTitleText = document.getElementById('modal-title-text');
-        const modalDescText = document.getElementById('modal-desc-text');
-        const downloadButtons = document.querySelectorAll('.btn-download');
+downloadButtons.forEach(button => {
+    button.addEventListener('click', (e) => {
+        e.preventDefault();
 
-        downloadButtons.forEach(button => {
-            button.addEventListener('click', (e) => {
-                e.preventDefault(); // Stop immediate redirection for premium transition
-                const platform = button.getAttribute('data-platform');
-                const destinationUrl = button.getAttribute('href');
+        const platform = button.getAttribute('data-platform');
+        const destinationUrl = button.getAttribute('href');
 
-                // Customize modal texts depending on targeted OS
-                if (platform === 'Android') {
-                    modalTitleText.textContent = "Opening Google Play Store...";
-                    modalDescText.textContent = "Thank you for installing the Perfect Place Caffe App. Redirecting you to the secure Google Play store now.";
-                } else {
-                    modalTitleText.textContent = "Opening Apple App Store...";
-                    modalDescText.textContent = "Thank you for installing the Perfect Place Caffe App. Redirecting you to the secure Apple App store now.";
-                }
-
-                // Launch Custom Modal
-                redirectModal.classList.add('show');
-
-                // Smoothly route to target destination in a new tab after 2.5 seconds
-                setTimeout(() => {
-                    window.open(destinationUrl, '_blank');
-                    closePremiumModal();
-                }, 2500);
-            });
-        });
-
-        function closePremiumModal() {
-            redirectModal.classList.remove('show');
+        if (platform === 'Android') {
+            modalTitleText.textContent = "Opening Google Play Store...";
+            modalDescText.textContent = "Redirecting you to Google Play...";
+        } else {
+            modalTitleText.textContent = "Opening Apple App Store...";
+            modalDescText.textContent = "Redirecting you to the Apple App Store...";
         }
+
+        redirectModal.classList.add('show');
+
+        // iPhone Safari compatible redirect
+        setTimeout(() => {
+            window.location.href = destinationUrl;
+        }, 1200);
+    });
+});
+
+function closePremiumModal() {
+    redirectModal.classList.remove('show');
+}
     </script>
 </body>
 </html>
